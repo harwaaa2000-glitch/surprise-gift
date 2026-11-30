@@ -1,0 +1,2335 @@
+```html
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سوپرایزەکەی دڵ — ١٠ی١٢</title>
+  <style>
+    /* =====================================================================
+       ١. بنەمای ڕەنگ و فۆنت و شێوازی گشتی (بێ هیچ پێویستییەکی دەرەکی)
+       ===================================================================== */
+    :root {
+      --bg-top: #fff9fb;
+      --bg-mid: #ffe5ef;
+      --bg-bottom: #ffd1e2;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-strong: #ffffff;
+      --rose-50: #fff1f5;
+      --rose-100: #ffe4ec;
+      --rose-200: #fecdd9;
+      --rose-300: #fda4ba;
+      --rose-500: #e11d48;
+      --rose-600: #be123c;
+      --rose-700: #9f1239;
+      --ink: #471226;
+      --ink-soft: #7c2d49;
+      --shadow-soft: 0 18px 40px -14px rgba(190, 18, 60, 0.16), 0 6px 18px -6px rgba(159, 18, 57, 0.08);
+      --shadow-btn: 0 10px 24px -8px rgba(225, 29, 72, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: "Tahoma", "Segoe UI", "Arial", sans-serif;
+      background: radial-gradient(circle at 15% 10%, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       ٢. جوڵە و ئەنیمەیشنە نەرمەکان
+       ===================================================================== */
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-12px) rotate(5deg);
+      }
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes shakeHorizontal {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes floatUpFade {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(0.92);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -46px) scale(1.15);
+      }
+    }
+
+    .pop-in {
+      animation: popIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .shake-x {
+      animation: shakeHorizontal 0.4s ease-in-out;
+    }
+
+    .bounce-gentle {
+      animation: gentleBounce 2.2s ease-in-out infinite;
+    }
+
+    /* =====================================================================
+       ٣. دیمەنی پاشبنەما و هێڵی سەرەوە و بانەر
+       ===================================================================== */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .ambient-glyph {
+      position: absolute;
+      opacity: 0.22;
+      user-select: none;
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    .top-bar {
+      position: relative;
+      z-index: 20;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 16px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--rose-500), #f43f5e);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: var(--shadow-btn);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--rose-200);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(190, 18, 60, 0.06);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--surface-strong);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .toast-banner {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      max-width: 92vw;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 14px 32px rgba(71, 18, 38, 0.35);
+      text-align: center;
+    }
+
+    /* =====================================================================
+       ٤. کۆنتێنەر و کارتی سەرەکی هەر بەشێک
+       ===================================================================== */
+    .main-wrap {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 8px 16px 44px;
+      width: 100%;
+    }
+
+    .card-panel {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-radius: 28px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    @media (min-width: 640px) {
+      .card-panel {
+        padding: 32px 30px;
+      }
+    }
+
+    .btn-primary {
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--rose-500), #ec4899);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 12px 24px;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.16s ease, filter 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      border: 1.5px solid var(--rose-200);
+      border-radius: 16px;
+      background: var(--surface-strong);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--rose-50);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    /* =====================================================================
+       ٥. بەشی یەکەم: دەروازەی کۆدی نهێنی (1012 / 10ی12)
+       ===================================================================== */
+    .gate-card {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .gate-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--rose-100);
+      color: var(--rose-700);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .gate-title {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    @media (min-width: 640px) {
+      .gate-title {
+        font-size: 28px;
+      }
+    }
+
+    .gate-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    /* چوارچێوەی وێنەی دڵ لەسەر شێوازی سڤیجی نەرم */
+    .couple-box {
+      background: var(--rose-50);
+      border: 1px solid var(--rose-200);
+      border-radius: 22px;
+      padding: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .photo-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .heart-frame {
+      position: relative;
+      width: 102px;
+      height: 94px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s ease;
+    }
+
+    @media (min-width: 640px) {
+      .heart-frame {
+        width: 116px;
+        height: 106px;
+      }
+    }
+
+    .heart-frame:hover {
+      transform: scale(1.04);
+    }
+
+    .heart-frame svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      fill: var(--rose-200);
+      stroke: var(--rose-300);
+      stroke-width: 2;
+      z-index: 1;
+    }
+
+    .heart-inner-content {
+      position: relative;
+      z-index: 2;
+      width: 72%;
+      height: 66%;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2px;
+      margin-bottom: 6px;
+    }
+
+    .heart-inner-content img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .photo-slot-label {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--rose-700);
+      text-decoration: underline;
+    }
+
+    .pin-slots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      direction: ltr;
+    }
+
+    .pin-digit-box {
+      width: 48px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--surface-strong);
+      border: 2px solid var(--rose-200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--rose-600);
+      box-shadow: 0 4px 10px rgba(225, 29, 72, 0.06);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .pin-digit-box.filled {
+      border-color: var(--rose-500);
+      background: var(--rose-50);
+      transform: scale(1.04);
+    }
+
+    .direct-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .direct-code-input {
+      width: 185px;
+      padding: 9px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--rose-200);
+      background: var(--surface-strong);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+
+    .direct-code-input:focus {
+      border-color: var(--rose-500);
+    }
+
+    .pin-status {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rose-700);
+      min-height: 20px;
+      margin-bottom: 14px;
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 310px;
+      margin: 0 auto 16px;
+      direction: ltr;
+    }
+
+    .key-btn {
+      padding: 13px 8px;
+      border-radius: 16px;
+      border: 1px solid var(--rose-200);
+      background: var(--surface-strong);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(190, 18, 60, 0.05);
+      transition: transform 0.12s ease, background-color 0.18s ease;
+    }
+
+    .key-btn:hover {
+      background: var(--rose-50);
+    }
+
+    .key-btn:active {
+      transform: scale(0.95);
+    }
+
+    .key-btn.soft {
+      background: var(--rose-100);
+      color: var(--rose-700);
+      font-size: 13px;
+    }
+
+    .gate-submit-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    /* =====================================================================
+       ٦. بەشی دووەم: یاریی کۆکردنەوەی دڵ و ئەستێرە بە کات و ئامانج
+       ===================================================================== */
+    .game-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .game-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .section-heading {
+      margin: 2px 0 4px;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    @media (min-width: 640px) {
+      .section-heading {
+        font-size: 25px;
+      }
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      background: var(--surface-strong);
+      border: 1px solid var(--rose-200);
+      border-radius: 16px;
+      padding: 8px 13px;
+      min-width: 82px;
+      text-align: center;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .stat-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--rose-600);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--rose-100);
+      border: 1px solid var(--rose-200);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fb7185, var(--rose-500), #f59e0b);
+      transition: width 0.25s ease;
+    }
+
+    .game-arena {
+      position: relative;
+      width: 100%;
+      height: 390px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fff5f8 0%, #ffe3ee 58%, #ffd1e3 100%);
+      border: 2px solid var(--rose-200);
+      touch-action: none;
+      user-select: none;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .game-arena {
+        height: 430px;
+      }
+    }
+
+    .catcher-basket {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 102px;
+      height: 54px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, var(--rose-500), var(--rose-600));
+      border: 2px solid #ffffff;
+      box-shadow: 0 10px 20px rgba(190, 18, 60, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: #ffffff;
+      font-size: 24px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .falling-item {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: transparent;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      z-index: 15;
+    }
+
+    .float-gain {
+      position: absolute;
+      pointer-events: none;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--rose-600);
+      text-shadow: 0 2px 8px rgba(255, 255, 255, 0.95);
+      animation: floatUpFade 0.8s ease-out forwards;
+      z-index: 25;
+    }
+
+    .arena-modal {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: rgba(71, 18, 38, 0.38);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .arena-modal-card {
+      background: var(--surface-strong);
+      border-radius: 26px;
+      padding: 22px 20px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .game-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .game-move-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* =====================================================================
+       ٧. بەشی سێیەم: سێ دیارییە شاراوە و نهێنییەکان (١، ٢، ٣ بە "؟")
+       ===================================================================== */
+    .gifts-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .gifts-head {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .mystery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .mystery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .mystery-card {
+      border: 2px solid var(--rose-200);
+      border-radius: 24px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--rose-50) 100%);
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink);
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 24px -10px rgba(190, 18, 60, 0.14);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mystery-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--rose-500);
+      box-shadow: 0 16px 30px -10px rgba(225, 29, 72, 0.24);
+    }
+
+    .mystery-card:active {
+      transform: scale(0.98);
+    }
+
+    .mystery-top-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .num-pill {
+      background: var(--rose-100);
+      color: var(--rose-700);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .seal-pill {
+      background: rgba(225, 29, 72, 0.1);
+      color: var(--rose-600);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .mystery-center {
+      margin: 10px 0;
+    }
+
+    .q-mark-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--rose-500), #f43f5e);
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .mystery-title {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .mystery-clue {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-top: 3px;
+    }
+
+    .mystery-cta {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--rose-600);
+    }
+
+    /* =====================================================================
+       ٨. دیمەنی تایبەتی هەر دیارییەک (نەک لە خوارەوە، بەڵکو پەڕەی تایبەت بە خۆی)
+       ===================================================================== */
+    .detail-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--rose-200);
+      flex-wrap: wrap;
+    }
+
+    .detail-badge {
+      background: var(--rose-100);
+      color: var(--rose-700);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* دیاری یەکەم: گوڵەکانی تولیب */
+    .tulips-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tulips-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .tulips-layout {
+        grid-template-columns: 1fr 1.15fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .tulip-column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tulip-tile {
+      width: 100%;
+      text-align: right;
+      border: 1.5px solid var(--rose-200);
+      background: var(--surface-strong);
+      border-radius: 18px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink);
+      transition: border-color 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .tulip-tile:hover {
+      border-color: var(--rose-500);
+      transform: translateY(-1px);
+    }
+
+    .tulip-tile.active {
+      background: var(--rose-50);
+      border-color: var(--rose-500);
+    }
+
+    .tulip-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .tulip-tile-name {
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tulip-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--rose-100);
+      color: var(--rose-700);
+      white-space: nowrap;
+    }
+
+    .tulip-tile.active .tulip-status {
+      background: var(--rose-500);
+      color: #ffffff;
+    }
+
+    .tulip-quote-preview {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    .bouquet-showcase {
+      background: linear-gradient(180deg, #fff6f9 0%, #ffe6f0 100%);
+      border: 1.5px solid var(--rose-200);
+      border-radius: 24px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .bouquet-stage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .bouquet-flower-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--rose-200);
+      background: var(--surface-strong);
+      font-size: 22px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .bouquet-flower-btn:hover {
+      transform: scale(1.1);
+      background: var(--rose-50);
+    }
+
+    .selected-tulip-box {
+      background: var(--surface-strong);
+      border: 1px solid var(--rose-200);
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 8px;
+    }
+
+    .selected-tulip-heading {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--rose-600);
+    }
+
+    .selected-tulip-quote {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    /* دیاری دووەم: یەک پرسیاری ڕۆمانسی بە سێ هەڵبژاردن */
+    .question-card {
+      background: var(--surface-strong);
+      border: 1.5px solid var(--rose-200);
+      border-radius: 22px;
+      padding: 20px 18px;
+    }
+
+    .question-prompt {
+      margin: 0 0 16px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    @media (min-width: 640px) {
+      .question-prompt {
+        font-size: 19px;
+      }
+    }
+
+    .choices-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-option {
+      width: 100%;
+      text-align: right;
+      border: 2px solid var(--rose-200);
+      background: var(--surface-strong);
+      border-radius: 18px;
+      padding: 13px 15px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.14s ease;
+    }
+
+    @media (min-width: 640px) {
+      .choice-option {
+        font-size: 14px;
+      }
+    }
+
+    .choice-option:hover {
+      background: var(--rose-50);
+      border-color: var(--rose-300);
+    }
+
+    .choice-option.selected {
+      background: var(--rose-50);
+      border-color: var(--rose-500);
+    }
+
+    .loving-reply {
+      margin-top: 16px;
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ffe4ec 0%, #fce7f3 100%);
+      border: 1.5px solid var(--rose-300);
+      color: var(--rose-700);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.75;
+    }
+
+    /* دیاری سێیەم: نامەکەی دڵ */
+    .letter-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .letter-paper {
+      background-color: #fffdfd;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 33px,
+        rgba(244, 114, 182, 0.18) 33px,
+        rgba(244, 114, 182, 0.18) 34px
+      );
+      border: 2px solid var(--rose-200);
+      border-radius: 22px;
+      padding: 20px 18px;
+      line-height: 34px;
+    }
+
+    @media (min-width: 640px) {
+      .letter-paper {
+        padding: 26px 28px;
+      }
+    }
+
+    .letter-salutation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--rose-600);
+      margin-bottom: 8px;
+    }
+
+    .letter-body-text {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    @media (min-width: 640px) {
+      .letter-body-text {
+        font-size: 15px;
+      }
+    }
+
+    .letter-signoff {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rose-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--rose-700);
+    }
+  </style>
+</head>
+<body>
+  <!-- هێما نەرمەکانی پاشبنەما -->
+  <div id="ambientLayer" class="ambient-layer" aria-hidden="true"></div>
+
+  <!-- هێڵی سەرەوە -->
+  <header class="top-bar">
+    <div class="brand-group">
+      <div class="brand-badge">♥</div>
+      <div>
+        <p class="brand-title">سوپرایزەکەی دڵ • ١٠ی١٢</p>
+        <p class="brand-sub">تایبەت بۆ تۆ بە خۆشەویستی</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button id="soundBtn" type="button" class="pill-btn" onclick="toggleSound()">
+        <span id="soundIcon">🔊</span>
+        <span id="soundLabel">دەنگ چالاکە</span>
+      </button>
+      <button id="homeResetBtn" type="button" class="pill-btn hidden" onclick="resetToGate()">
+        <span>↻</span>
+        <span>سەرەتا</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- بانەری پەیامی کورت -->
+  <div id="toastBanner" class="toast-banner hidden">
+    <span id="toastText"></span>
+  </div>
+
+  <main class="main-wrap">
+    <!-- =================================================================
+         ١. دەروازەی کۆدی نهێنی (1012 / 10ی12 / 10 ی 12)
+         ================================================================= -->
+    <section id="gateSection" class="card-panel gate-card pop-in">
+      <div class="gate-header">
+        <div class="tag-chip">
+          <span>✨</span>
+          <span>بەرواری تایبەت: ١٠ی١٢</span>
+          <span>✨</span>
+        </div>
+        <h1 class="gate-title">کۆدی نهێنی بنووسە 💗</h1>
+        <p class="gate-desc">
+          کۆدی دروست <strong>1012</strong> یان <strong>10ی12</strong>ـە بۆ کردنەوەی سوپرایزەکە.
+        </p>
+      </div>
+
+      <!-- دوو چوارچێوەی دڵ بۆ وێنەکان -->
+      <div class="couple-box">
+        <label class="photo-slot" for="photoInput1">
+          <div class="heart-frame">
+            <svg viewBox="0 0 120 110" aria-hidden="true">
+              <path d="M60 102 C60 102 8 66 8 34 C8 16 21 6 36 6 C47 6 56 12 60 21 C64 12 73 6 84 6 C99 6 112 16 112 34 C112 66 60 102 60 102 Z" />
+            </svg>
+            <div class="heart-inner-content">
+              <img id="photoPreview1" src="" alt="وێنەی یەکەم" class="hidden" />
+              <div id="photoPlaceholder1">
+                <div style="font-size: 18px;">📷</div>
+                <div style="font-size: 10px; font-weight: 800; color: #881337;">وێنەی ١</div>
+              </div>
+            </div>
+          </div>
+          <span class="photo-slot-label">هەڵبژاردنی وێنە</span>
+          <input id="photoInput1" type="file" accept="image/*" class="hidden" onchange="handlePhotoPick(event, 1)" />
+        </label>
+
+        <div class="bounce-gentle" style="font-size: 26px;" aria-hidden="true">💞</div>
+
+        <label class="photo-slot" for="photoInput2">
+          <div class="heart-frame">
+            <svg viewBox="0 0 120 110" aria-hidden="true">
+              <path d="M60 102 C60 102 8 66 8 34 C8 16 21 6 36 6 C47 6 56 12 60 21 C64 12 73 6 84 6 C99 6 112 16 112 34 C112 66 60 102 60 102 Z" />
+            </svg>
+            <div class="heart-inner-content">
+              <img id="photoPreview2" src="" alt="وێنەی دووەم" class="hidden" />
+              <div id="photoPlaceholder2">
+                <div style="font-size: 18px;">📷</div>
+                <div style="font-size: 10px; font-weight: 800; color: #881337;">وێنەی ٢</div>
+              </div>
+            </div>
+          </div>
+          <span class="photo-slot-label">هەڵبژاردنی وێنە</span>
+          <input id="photoInput2" type="file" accept="image/*" class="hidden" onchange="handlePhotoPick(event, 2)" />
+        </label>
+      </div>
+
+      <!-- ٤ خانەی نیشاندانی کۆد -->
+      <div id="pinBoxesRow" class="pin-slots">
+        <div class="pin-digit-box"></div>
+        <div class="pin-digit-box"></div>
+        <div class="pin-digit-box"></div>
+        <div class="pin-digit-box"></div>
+      </div>
+
+      <!-- نووسینی ڕاستەوخۆی کۆد (1012، 10ی12، 10 ی 12) -->
+      <div class="direct-code-row">
+        <input
+          id="directCodeInput"
+          type="text"
+          class="direct-code-input"
+          placeholder="1012 یان 10ی12"
+          aria-label="کۆدی نهێنی بنووسە"
+          oninput="handleDirectCodeInput(this.value)"
+          onkeydown="if (event.key === 'Enter') verifySecretCode()"
+        />
+      </div>
+
+      <p id="pinStatusText" class="pin-status">کۆدی نهێنی بنووسە بۆ کردنەوە</p>
+
+      <!-- تەختەکلیلی ژمارەیی -->
+      <div class="keypad-grid">
+        <button type="button" class="key-btn" onclick="pressDigit('1')">1</button>
+        <button type="button" class="key-btn" onclick="pressDigit('2')">2</button>
+        <button type="button" class="key-btn" onclick="pressDigit('3')">3</button>
+        <button type="button" class="key-btn" onclick="pressDigit('4')">4</button>
+        <button type="button" class="key-btn" onclick="pressDigit('5')">5</button>
+        <button type="button" class="key-btn" onclick="pressDigit('6')">6</button>
+        <button type="button" class="key-btn" onclick="pressDigit('7')">7</button>
+        <button type="button" class="key-btn" onclick="pressDigit('8')">8</button>
+        <button type="button" class="key-btn" onclick="pressDigit('9')">9</button>
+        <button type="button" class="key-btn soft" onclick="clearCode()">سڕینەوە</button>
+        <button type="button" class="key-btn" onclick="pressDigit('0')">0</button>
+        <button type="button" class="key-btn soft" onclick="backspaceCode()">⌫</button>
+      </div>
+
+      <div class="gate-submit-wrap">
+        <button type="button" class="btn-primary" onclick="verifySecretCode()">
+          <span>کردنەوەی سوپرایزەکە</span>
+          <span>♥</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ٢. یاریی کۆکردنەوەی دڵ و ئەستێرە بە کات و ئامانج
+         ================================================================= -->
+    <section id="gameSection" class="card-panel pop-in hidden">
+      <div class="game-top">
+        <div>
+          <span class="tag-chip">قۆناغی یەکەم • یاریی خۆشەویستی</span>
+          <h2 class="section-heading">کۆکردنەوەی دڵ و ئەستێرە ✨</h2>
+          <p class="section-sub">
+            سەبەتەکە بە پەنجە یان ماوس بجووڵێنە، یان لەسەر دڵ و ئەستێرەکان دابگرە پێش تەواوبوونی کات!
+          </p>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-label">خاڵ / دڵ 💗</span>
+            <span id="scoreValue" class="stat-val">٠ / ١٠</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">ئەستێرە ⭐</span>
+            <span id="starsValue" class="stat-val">٠</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">کات ⏱️</span>
+            <span id="timerValue" class="stat-val">٣٠ چ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-meta">
+        <span id="progressHintText">١٠ دڵ کۆبکەرەوە تا دیارییەکان بکرێنەوە</span>
+        <span id="progressPctText">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBarFill" class="progress-fill"></div>
+      </div>
+
+      <div id="gameArena" class="game-arena">
+        <div id="playerBasket" class="catcher-basket" aria-hidden="true">
+          <span>🧺</span>
+          <span style="font-size: 15px;">💗</span>
+        </div>
+
+        <div id="gameEndModal" class="arena-modal hidden">
+          <div class="arena-modal-card pop-in">
+            <div id="endModalEmoji" style="font-size: 40px; margin-bottom: 6px;">🎉💖✨</div>
+            <h3 id="endModalTitle" style="margin: 0 0 6px; font-size: 20px; font-weight: 800; color: var(--ink);">
+              ئامانجەکە تەواو بوو!
+            </h3>
+            <p id="endModalDesc" style="margin: 0 0 16px; font-size: 13px; color: var(--ink-soft);">
+              ئێستا سێ دیارییە نهێنییەکە چاوەڕێی تۆن بۆ کردنەوە.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <button type="button" class="btn-primary" onclick="openGiftsScreen()">
+                <span>بینینی دیارییە نهێنییەکان</span>
+                <span>🎁</span>
+              </button>
+              <button type="button" class="btn-secondary" onclick="restartMiniGame()">
+                <span>↻ دووبارەکردنەوەی یاری</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-footer">
+        <div class="game-move-btns">
+          <button type="button" class="btn-secondary" onclick="nudgeBasket(42)">◀ ڕاست</button>
+          <button type="button" class="btn-secondary" onclick="nudgeBasket(-42)">چەپ ▶</button>
+          <button type="button" class="btn-secondary" onclick="restartMiniGame()">↻ دووبارە</button>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="openGiftsScreen()">
+          <span>تێپەڕاندن / بەردەوامبوون بۆ دیارییەکان</span>
+          <span>🎁</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ٣. سێ دیارییە شاراوە و نهێنییەکان (١، ٢، ٣ بە "؟")
+         ================================================================= -->
+    <section id="giftsSection" class="card-panel pop-in hidden">
+      <div class="gifts-head">
+        <div>
+          <span class="tag-chip">سوپرایزی ١٠ی١٢ • سندووقە نهێنییەکان</span>
+          <h2 class="section-heading">دیارییە نهێنییەکان 🎁</h2>
+          <p class="section-sub">
+            هەر دیارییەک بە نیشانەی <strong>؟</strong> شاراوەیە؛ لەسەر هەر یەکێکیان دابگرە تا ناوەڕۆکەکەی بە تەواوی بکەوێتە بەردەمت.
+          </p>
+        </div>
+        <button type="button" class="btn-secondary" onclick="backToMiniGame()">
+          <span>🎮 گەڕانەوە بۆ یاری</span>
+        </button>
+      </div>
+
+      <!-- تۆڕی سێ کارتی نهێنی -->
+      <div id="mysteryShelf" class="mystery-grid">
+        <button type="button" class="mystery-card" onclick="openSpecificGift(1)">
+          <div class="mystery-top-row">
+            <span class="num-pill">١</span>
+            <span id="sealTag1" class="seal-pill">مۆرکراو 🔒</span>
+          </div>
+          <div class="mystery-center">
+            <div class="q-mark-badge">؟</div>
+            <span class="mystery-title">دیاری یەکەم</span>
+            <span id="clueText1" class="mystery-clue">نهێنی • ژمارە ١</span>
+          </div>
+          <span id="actionText1" class="mystery-cta">دابگرە بۆ کردنەوە ✨</span>
+        </button>
+
+        <button type="button" class="mystery-card" onclick="openSpecificGift(2)">
+          <div class="mystery-top-row">
+            <span class="num-pill">٢</span>
+            <span id="sealTag2" class="seal-pill">مۆرکراو 🔒</span>
+          </div>
+          <div class="mystery-center">
+            <div class="q-mark-badge">؟</div>
+            <span class="mystery-title">دیاری دووەم</span>
+            <span id="clueText2" class="mystery-clue">نهێنی • ژمارە ٢</span>
+          </div>
+          <span id="actionText2" class="mystery-cta">دابگرە بۆ کردنەوە ✨</span>
+        </button>
+
+        <button type="button" class="mystery-card" onclick="openSpecificGift(3)">
+          <div class="mystery-top-row">
+            <span class="num-pill">٣</span>
+            <span id="sealTag3" class="seal-pill">مۆرکراو 🔒</span>
+          </div>
+          <div class="mystery-center">
+            <div class="q-mark-badge">؟</div>
+            <span class="mystery-title">دیاری سێیەم</span>
+            <span id="clueText3" class="mystery-clue">نهێنی • ژمارە ٣</span>
+          </div>
+          <span id="actionText3" class="mystery-cta">دابگرە بۆ کردنەوە ✨</span>
+        </button>
+      </div>
+
+      <!-- دیمەنی تایبەتی تەواو بۆ هەر دیارییەک (نەک لە خوارەوە) -->
+      <div id="giftDetailScreen" class="pop-in hidden">
+        <div class="detail-topbar">
+          <button type="button" class="btn-secondary" onclick="returnToMysteryShelf()">
+            <span>→</span>
+            <span>گەڕانەوە بۆ دیارییەکان</span>
+          </button>
+          <span id="detailGiftBadge" class="detail-badge"></span>
+        </div>
+
+        <!-- دیاری یەکەم: گوڵەکانی تولیب -->
+        <div id="giftView1" class="hidden">
+          <div class="tulips-header">
+            <div>
+              <h3 style="margin: 0 0 2px; font-size: 19px; font-weight: 800;">دیاری یەکەم: گوڵەکانی تولیب 🌷</h3>
+              <p style="margin: 0; font-size: 12px; color: var(--ink-soft);">
+                لەسەر هەر تولیبێک دابگرە بۆ خوێندنەوەی وتەیەکی کورت و ڕۆمانسی بە تەواوی.
+              </p>
+            </div>
+            <span id="tulipCounterBadge" class="detail-badge">خوێندراوە: ٠ / ٦</span>
+          </div>
+
+          <div class="tulips-layout">
+            <div id="tulipsColRight" class="tulip-column"></div>
+
+            <div class="bouquet-showcase">
+              <div style="font-size: 12px; font-weight: 800; color: var(--rose-700); margin-bottom: 8px;">
+                چەپکە تولیبی خۆشەویستی
+              </div>
+              <div id="bouquetQuickButtons" class="bouquet-stage"></div>
+              <div class="selected-tulip-box">
+                <p id="activeTulipTitle" class="selected-tulip-heading">🌷 تولیبی هەڵبژێردراو</p>
+                <p id="activeTulipQuote" class="selected-tulip-quote">
+                  لەسەر هەر گوڵێک دابگرە تا وتە جوانەکەی بە تەواوی لێرە و لە کارتەکەیدا ببینی.
+                </p>
+              </div>
+            </div>
+
+            <div id="tulipsColLeft" class="tulip-column"></div>
+          </div>
+        </div>
+
+        <!-- دیاری دووەم: یەک پرسیاری ڕۆمانسی بە سێ هەڵبژاردن -->
+        <div id="giftView2" class="hidden">
+          <div style="margin-bottom: 14px;">
+            <h3 style="margin: 0 0 2px; font-size: 19px; font-weight: 800;">دیاری دووەم: پرسیاری دڵ 💌</h3>
+            <p style="margin: 0; font-size: 12px; color: var(--ink-soft);">
+              یەک بژاردە هەڵبژێرە بۆ بینینی وەڵامە خۆشەویستەکە.
+            </p>
+          </div>
+          <div id="singleQuestionContainer" class="question-card"></div>
+        </div>
+
+        <!-- دیاری سێیەم: نامەکەی دڵ -->
+        <div id="giftView3" class="hidden">
+          <div class="letter-head-row">
+            <div>
+              <h3 style="margin: 0 0 2px; font-size: 19px; font-weight: 800;">دیاری سێیەم: نامەکەی دڵ 💖</h3>
+              <p style="margin: 0; font-size: 12px; color: var(--ink-soft);">
+                نامەیەکی پڕ لە هەست و سۆز بە بۆنەی ١٠ی١٢.
+              </p>
+            </div>
+            <button type="button" class="btn-secondary" onclick="playLetterTyping()">
+              <span>↻ دووبارە خوێندنەوەی نامە</span>
+            </button>
+          </div>
+
+          <div class="letter-paper">
+            <div class="letter-salutation">
+              <span>خۆشەویستترین کەسی دڵم،</span>
+              <span>💗✨</span>
+            </div>
+            <p id="letterTypingTarget" class="letter-body-text"></p>
+            <div class="letter-signoff">
+              <span>بە هەموو دڵ و خۆشەویستییەوە • ١٠ی١٢</span>
+              <span>🌷💞</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =====================================================================
+       ١. داتای ناوەڕۆک (تولیبی کورت و تەواو، یەک پرسیار، نامەی دڵ)
+       ===================================================================== */
+    const TARGET_SCORE = 10;
+    const GAME_DURATION_SECONDS = 30;
+
+    // شەش گوڵی تولیب بە وتەی کورت، ڕوون، و بەبێ بڕانەوە
+    const TULIP_FLOWERS = [
+      {
+        id: 1,
+        name: 'تولیبی یەکەم',
+        emoji: '🌷',
+        quote: 'هاتنت بۆ ژیانم وەک بەیانییەکی پڕ لە خۆر و شەوبۆ دڵمی گەشاندەوە.'
+      },
+      {
+        id: 2,
+        name: 'تولیبی دووەم',
+        emoji: '🌸',
+        quote: 'لەناو قەرەباڵغیی دونیادا، دەنگ و پێکەنینی تۆ ئارامترین پەناگەی دڵمە.'
+      },
+      {
+        id: 3,
+        name: 'تولیبی سێیەم',
+        emoji: '🌹',
+        quote: 'خۆشەویستیی تۆ لە دڵمدا وەک ڕەگی گوڵێکی ناسک هەموو ڕۆژ جوانتر دەبێت.'
+      },
+      {
+        id: 4,
+        name: 'تولیبی چوارەم',
+        emoji: '🌷',
+        quote: 'کاتێک بیرت دەکەم، شەوەکانم بە ئەستێرەی هیوا و یادگارییەکانت دەدرەوشێنەوە.'
+      },
+      {
+        id: 5,
+        name: 'تولیبی پێنجەم',
+        emoji: '💐',
+        quote: 'بوونی تۆ هۆکارێکە بۆ ئەوەی هەر بەیانییەکی نوێ بە زەردەخەنەوە دەست پێ بکەم.'
+      },
+      {
+        id: 6,
+        name: 'تولیبی شەشەم',
+        emoji: '💞',
+        quote: 'لە ١٠ی١٢ و لە هەموو ڕۆژەکانی تر، تۆ جوانترین دیاریی ژیانمیت.'
+      }
+    ];
+
+    // تەنها یەک پرسیاری ڕۆمانسی بە سێ هەڵبژاردن و وەڵامی دڵ
+    const ROMANTIC_QUESTION = {
+      prompt: 'ئەگەر ئەمڕۆ کاتێکی تایبەت بە یەکەوە بەسەر بەرین، کامە زیاتر دڵخۆشت دەکات؟',
+      choices: [
+        {
+          label: 'پیاسەیەکی هێمن لە ژێر ڕووناکی مانگ و هەوا خۆشەکە',
+          reply: 'هەر هەنگاوێک لەگەڵ تۆدا پڕە لە ئارامی و قسەی شیرینی نێوانمان ✨🌙'
+        },
+        {
+          label: 'نانخواردنێکی خۆش لە شوێنێکی دڵخواز و پێکەوە پێکەنین',
+          reply: 'خۆشترین تامی خواردن ئەو کاتەیە کە لە بەرامبەر تۆ دانیشتووم و پێدەکەنین 🍽️💗'
+        },
+        {
+          label: 'قاوە و شیرینی لەگەڵ گوێگرتن لە گۆرانییە دڵخوازەکان',
+          reply: 'فنجانێک قاوە لەگەڵ تۆ لە هەموو کافێیەکی دونیا شیرینترە ☕🌹'
+        }
+      ]
+    };
+
+    const LOVE_LETTER_TEXT = `تۆ بە هاتنت هەموو ڕۆژەکانی ژیانت پڕ کرد لە ڕەنگ، مانای جوان و خۆشییەکی بێکۆتا. زۆر بەختەوەرم کە تۆم هەیە؛ بە هەموو دڵم خۆشم دەوێیت و بە تامەزرۆییەوە چاوەڕێی هەموو ڕۆژەکانی داهاتووم لەگەڵ تۆدا.
+
+بە زەردەخەنەت ئارامیم پێ دەبەخشیت و بە بوونت هەست دەکەم لە شوێنێکی زۆر پارێزراو و پڕ لە میهرەبانیم. تۆ لە چاوی مندا جوانترین و تایبەتترین مرۆڤی سەر ئەم زەوییەیت.
+
+سوپاس بۆ ئەوەی خۆتیت و دڵمی بەم هەموو خۆشەویستییە پڕ کردووە. هەرچی ڕوو بدات و هەر بارودۆخێک بێت، هەمیشە تۆ هەڵدەبژێرم و لەگەڵت دەمێنمەوە.`;
+
+    /* =====================================================================
+       ٢. دۆخی ئەپڵیکەیشن و دەنگە دروستکراوەکان (Web Audio API)
+       ===================================================================== */
+    const state = {
+      pinDigits: '',
+      soundOn: true,
+      audioCtx: null,
+      score: 0,
+      stars: 0,
+      timeLeft: GAME_DURATION_SECONDS,
+      gameRunning: false,
+      targetReachedShown: false,
+      basketX: 0,
+      drops: [],
+      lastFrameTime: 0,
+      lastSpawnTime: 0,
+      rafId: null,
+      countdownId: null,
+      openedGifts: new Set(),
+      currentGift: null,
+      readTulips: new Set(),
+      selectedChoiceIdx: null,
+      typingTimerId: null
+    };
+
+    function getAudioCtx() {
+      if (!state.soundOn) return null;
+      try {
+        if (!state.audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) state.audioCtx = new Ctx();
+        }
+        if (state.audioCtx && state.audioCtx.state === 'suspended') {
+          state.audioCtx.resume();
+        }
+        return state.audioCtx;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function tone(freq, dur = 0.14, type = 'sine', gainVal = 0.06, offset = 0) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const t0 = ctx.currentTime + offset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(gainVal, t0 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      } catch (_) {}
+    }
+
+    function playClick() {
+      tone(640, 0.07, 'sine', 0.05);
+    }
+
+    function playCatch(isStar) {
+      if (isStar) {
+        tone(784, 0.13, 'triangle', 0.07, 0);
+        tone(1046.5, 0.17, 'sine', 0.07, 0.06);
+      } else {
+        tone(659.25, 0.12, 'sine', 0.06, 0);
+        tone(880, 0.14, 'sine', 0.06, 0.05);
+      }
+    }
+
+    function playSuccess() {
+      tone(523.25, 0.18, 'triangle', 0.07, 0);
+      tone(659.25, 0.18, 'triangle', 0.07, 0.08);
+      tone(783.99, 0.22, 'sine', 0.08, 0.16);
+      tone(1046.5, 0.32, 'sine', 0.08, 0.24);
+    }
+
+    function playError() {
+      tone(240, 0.14, 'sawtooth', 0.05, 0);
+      tone(190, 0.17, 'sawtooth', 0.05, 0.09);
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      document.getElementById('soundIcon').textContent = state.soundOn ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = state.soundOn ? 'دەنگ چالاکە' : 'دەنگ داخراوە';
+      if (state.soundOn) playClick();
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const txt = document.getElementById('toastText');
+      if (!banner || !txt) return;
+      txt.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => banner.classList.add('hidden'), 2500);
+    }
+
+    function toKuDigits(num) {
+      const map = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+      return String(num).replace(/\d/g, (d) => map[Number(d)]);
+    }
+
+    function renderAmbientLayer() {
+      const layer = document.getElementById('ambientLayer');
+      if (!layer) return;
+      const glyphs = ['💗', '✨', '🌸', '💖', '⭐'];
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('div');
+        el.className = 'ambient-glyph';
+        el.textContent = glyphs[i % glyphs.length];
+        el.style.left = `${(i * 7.2) % 94}%`;
+        el.style.top = `${(i * 11.5) % 88}%`;
+        el.style.fontSize = `${14 + (i % 4) * 5}px`;
+        el.style.animationDelay = `${(i % 5) * 0.45}s`;
+        layer.appendChild(el);
+      }
+    }
+
+    /* =====================================================================
+       ٣. لۆجیکی دەروازەی کۆدی نهێنی (1012، 10ی12، 10 ی 12)
+       ===================================================================== */
+    function normalizeSecretInput(raw) {
+      const kuToEn = {
+        '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4',
+        '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9'
+      };
+      const converted = String(raw || '').replace(/[٠-٩]/g, (ch) => kuToEn[ch]);
+      const cleaned = converted.replace(/\s+/g, '');
+      if (cleaned === '1012' || cleaned === '10ی12') {
+        return '1012';
+      }
+      const digitsOnly = cleaned.replace(/\D/g, '');
+      return digitsOnly;
+    }
+
+    function syncPinBoxes() {
+      const boxes = document.querySelectorAll('#pinBoxesRow .pin-digit-box');
+      boxes.forEach((box, idx) => {
+        const ch = state.pinDigits[idx] || '';
+        box.textContent = ch;
+        box.classList.toggle('filled', Boolean(ch));
+      });
+    }
+
+    function pressDigit(d) {
+      if (state.pinDigits.length >= 4) return;
+      playClick();
+      state.pinDigits += d;
+      document.getElementById('directCodeInput').value = state.pinDigits;
+      syncPinBoxes();
+      document.getElementById('pinStatusText').textContent = 'کۆدی دروست ١٠١٢ (10ی12)ـە';
+      if (state.pinDigits.length === 4) {
+        setTimeout(() => verifySecretCode(), 150);
+      }
+    }
+
+    function backspaceCode() {
+      if (!state.pinDigits.length) return;
+      playClick();
+      state.pinDigits = state.pinDigits.slice(0, -1);
+      document.getElementById('directCodeInput').value = state.pinDigits;
+      syncPinBoxes();
+    }
+
+    function clearCode() {
+      playClick();
+      state.pinDigits = '';
+      document.getElementById('directCodeInput').value = '';
+      syncPinBoxes();
+      document.getElementById('pinStatusText').textContent = 'کۆدی دروست ١٠١٢ (10ی12)ـە';
+    }
+
+    function handleDirectCodeInput(val) {
+      const normalized = normalizeSecretInput(val);
+      if (normalized === '1012' && val.trim() !== '1012') {
+        state.pinDigits = '1012';
+        syncPinBoxes();
+        return;
+      }
+      state.pinDigits = normalized.slice(0, 4);
+      syncPinBoxes();
+    }
+
+    function verifySecretCode() {
+      const rawInput = document.getElementById('directCodeInput').value || state.pinDigits;
+      const normalized = normalizeSecretInput(rawInput);
+      const statusEl = document.getElementById('pinStatusText');
+      const rowEl = document.getElementById('pinBoxesRow');
+
+      if (normalized === '1012') {
+        state.pinDigits = '1012';
+        syncPinBoxes();
+        playSuccess();
+        statusEl.textContent = 'کۆدەکە دروستە! بەخێر بێیت 💗✨';
+        showToast('دەروازەکە کرایەوە • ١٠ی١٢ 💞');
+        setTimeout(() => {
+          showGameScreen();
+        }, 360);
+      } else {
+        playError();
+        statusEl.textContent = 'کۆدەکە هەڵەیە! کۆدی دروست 1012 یان 10ی12ـە';
+        rowEl.classList.remove('shake-x');
+        void rowEl.offsetWidth;
+        rowEl.classList.add('shake-x');
+        setTimeout(() => {
+          clearCode();
+        }, 420);
+      }
+    }
+
+    function handlePhotoPick(event, slot) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        if (!e.target || typeof e.target.result !== 'string') return;
+        const img = document.getElementById(`photoPreview${slot}`);
+        const ph = document.getElementById(`photoPlaceholder${slot}`);
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        ph.classList.add('hidden');
+        showToast(`وێنەی ${slot === 1 ? 'یەکەم' : 'دووەم'} دانرا ♥`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* =====================================================================
+       ٤. گۆڕینی شاشەکان
+       ===================================================================== */
+    function hideAllMainSections() {
+      document.getElementById('gateSection').classList.add('hidden');
+      document.getElementById('gameSection').classList.add('hidden');
+      document.getElementById('giftsSection').classList.add('hidden');
+    }
+
+    function resetToGate() {
+      playClick();
+      stopGameLoops();
+      clearArenaDrops();
+      clearInterval(state.typingTimerId);
+      state.pinDigits = '';
+      document.getElementById('directCodeInput').value = '';
+      syncPinBoxes();
+      hideAllMainSections();
+      document.getElementById('gateSection').classList.remove('hidden');
+      document.getElementById('homeResetBtn').classList.add('hidden');
+    }
+
+    function showGameScreen() {
+      hideAllMainSections();
+      document.getElementById('gameSection').classList.remove('hidden');
+      document.getElementById('homeResetBtn').classList.remove('hidden');
+      beginMiniGame();
+    }
+
+    function backToMiniGame() {
+      playClick();
+      showGameScreen();
+    }
+
+    function openGiftsScreen() {
+      playClick();
+      stopGameLoops();
+      hideAllMainSections();
+      document.getElementById('giftsSection').classList.remove('hidden');
+      document.getElementById('homeResetBtn').classList.remove('hidden');
+      state.currentGift = null;
+      refreshGiftScreenState();
+    }
+
+    /* =====================================================================
+       ٥. یاریی کۆکردنەوەی دڵ و ئەستێرە بە کات و ئامانج
+       ===================================================================== */
+    function updateGameHud() {
+      document.getElementById('scoreValue').textContent =
+        `${toKuDigits(state.score)} / ${toKuDigits(TARGET_SCORE)}`;
+      document.getElementById('starsValue').textContent = toKuDigits(state.stars);
+      document.getElementById('timerValue').textContent = `${toKuDigits(state.timeLeft)} چ`;
+
+      const pct = Math.min(100, Math.round((state.score / TARGET_SCORE) * 100));
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+      document.getElementById('progressPctText').textContent = `${pct}%`;
+
+      const hint = document.getElementById('progressHintText');
+      if (state.score >= TARGET_SCORE) {
+        hint.textContent = 'پیرۆزە! ئامانجی دڵەکان تەواو بوو 🎁';
+      } else {
+        hint.textContent = `${toKuDigits(TARGET_SCORE - state.score)} دڵی تر ماوە بۆ گەیشتن بە ئامانج`;
+      }
+    }
+
+    function clearArenaDrops() {
+      const arena = document.getElementById('gameArena');
+      if (!arena) return;
+      state.drops.forEach((d) => {
+        if (d.el && d.el.parentNode) d.el.parentNode.removeChild(d.el);
+      });
+      state.drops = [];
+    }
+
+    function centerCatcher() {
+      const arena = document.getElementById('gameArena');
+      const basket = document.getElementById('playerBasket');
+      if (!arena || !basket) return;
+      const bw = basket.offsetWidth || 102;
+      state.basketX = Math.max(8, (arena.clientWidth - bw) / 2);
+      basket.style.left = `${state.basketX}px`;
+      basket.style.transform = 'none';
+    }
+
+    function moveCatcherToClientX(clientX) {
+      const arena = document.getElementById('gameArena');
+      const basket = document.getElementById('playerBasket');
+      if (!arena || !basket) return;
+      const rect = arena.getBoundingClientRect();
+      const bw = basket.offsetWidth || 102;
+      const maxX = Math.max(8, rect.width - bw - 8);
+      state.basketX = Math.min(maxX, Math.max(8, clientX - rect.left - bw / 2));
+      basket.style.left = `${state.basketX}px`;
+      basket.style.transform = 'none';
+    }
+
+    function nudgeBasket(delta) {
+      const arena = document.getElementById('gameArena');
+      const basket = document.getElementById('playerBasket');
+      if (!arena || !basket) return;
+      const bw = basket.offsetWidth || 102;
+      const maxX = Math.max(8, arena.clientWidth - bw - 8);
+      state.basketX = Math.min(maxX, Math.max(8, state.basketX + delta));
+      basket.style.left = `${state.basketX}px`;
+      basket.style.transform = 'none';
+    }
+
+    function spawnGainText(x, y, label) {
+      const arena = document.getElementById('gameArena');
+      if (!arena) return;
+      const tag = document.createElement('div');
+      tag.className = 'float-gain';
+      tag.textContent = label;
+      tag.style.left = `${x}px`;
+      tag.style.top = `${y}px`;
+      arena.appendChild(tag);
+      setTimeout(() => {
+        if (tag.parentNode) tag.parentNode.removeChild(tag);
+      }, 820);
+    }
+
+    function openGameEndModal(reachedGoal) {
+      state.gameRunning = false;
+      stopGameLoops();
+      const modal = document.getElementById('gameEndModal');
+      const emojiEl = document.getElementById('endModalEmoji');
+      const titleEl = document.getElementById('endModalTitle');
+      const descEl = document.getElementById('endModalDesc');
+
+      if (reachedGoal) {
+        playSuccess();
+        emojiEl.textContent = '🎉💖✨';
+        titleEl.textContent = 'پیرۆزە! گەیشتیت بە ئامانج';
+        descEl.textContent = `${toKuDigits(state.score)} دڵ و ${toKuDigits(state.stars)} ئەستێرەت کۆکردەوە؛ ئێستا دیارییە نهێنییەکان بکەرەوە!`;
+      } else {
+        playClick();
+        emojiEl.textContent = '⏱️💗';
+        titleEl.textContent = 'کات تەواو بوو!';
+        descEl.textContent = `${toKuDigits(state.score)} دڵت کۆکردەوە. دەتوانیت دووبارە یاری بکەیت یان ڕاستەوخۆ بچیتە دیارییەکان.`;
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function collectDrop(drop) {
+      const idx = state.drops.indexOf(drop);
+      if (idx === -1) return;
+      state.drops.splice(idx, 1);
+      if (drop.el && drop.el.parentNode) drop.el.parentNode.removeChild(drop.el);
+
+      if (drop.isStar) {
+        state.stars += 1;
+        playCatch(true);
+        spawnGainText(drop.x + 18, drop.y, '⭐ +١');
+      } else {
+        state.score += 1;
+        playCatch(false);
+        spawnGainText(drop.x + 18, drop.y, '💗 +١');
+      }
+
+      updateGameHud();
+
+      if (state.score >= TARGET_SCORE && !state.targetReachedShown) {
+        state.targetReachedShown = true;
+        openGameEndModal(true);
+      }
+    }
+
+    function spawnDropItem() {
+      const arena = document.getElementById('gameArena');
+      if (!arena) return;
+      const isStar = Math.random() < 0.28;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'falling-item';
+      const size = 44;
+      const x = 10 + Math.random() * Math.max(10, arena.clientWidth - size - 10);
+      const y = -46;
+      const speed = (isStar ? 142 : 124) + Math.random() * 58;
+
+      btn.textContent = isStar ? '⭐' : ['💗', '💖', '💕'][Math.floor(Math.random() * 3)];
+      btn.style.left = `${x}px`;
+      btn.style.top = `${y}px`;
+
+      const drop = { el: btn, x, y, speed, isStar, size };
+      btn.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        collectDrop(drop);
+      });
+
+      arena.appendChild(btn);
+      state.drops.push(drop);
+    }
+
+    function gameFrame(now) {
+      if (!state.gameRunning) return;
+      if (!state.lastFrameTime) state.lastFrameTime = now;
+      const dt = Math.min(0.05, (now - state.lastFrameTime) / 1000);
+      state.lastFrameTime = now;
+
+      if (!state.lastSpawnTime || now - state.lastSpawnTime > 680) {
+        spawnDropItem();
+        state.lastSpawnTime = now;
+      }
+
+      const arena = document.getElementById('gameArena');
+      const basket = document.getElementById('playerBasket');
+      if (arena && basket) {
+        const aRect = arena.getBoundingClientRect();
+        const bRect = basket.getBoundingClientRect();
+        const left = bRect.left - aRect.left;
+        const right = left + bRect.width;
+        const top = bRect.top - aRect.top;
+        const bottom = top + bRect.height;
+
+        for (let i = state.drops.length - 1; i >= 0; i--) {
+          const item = state.drops[i];
+          item.y += item.speed * dt;
+          item.el.style.top = `${item.y}px`;
+
+          const hitBasket =
+            item.x + item.size >= left &&
+            item.x <= right &&
+            item.y + item.size >= top &&
+            item.y <= bottom;
+
+          if (hitBasket) {
+            collectDrop(item);
+            continue;
+          }
+
+          if (item.y > arena.clientHeight + 20) {
+            state.drops.splice(i, 1);
+            if (item.el && item.el.parentNode) item.el.parentNode.removeChild(item.el);
+          }
+        }
+      }
+
+      state.rafId = requestAnimationFrame(gameFrame);
+    }
+
+    function stopGameLoops() {
+      state.gameRunning = false;
+      if (state.rafId) {
+        cancelAnimationFrame(state.rafId);
+        state.rafId = null;
+      }
+      if (state.countdownId) {
+        clearInterval(state.countdownId);
+        state.countdownId = null;
+      }
+    }
+
+    function beginMiniGame() {
+      stopGameLoops();
+      clearArenaDrops();
+      document.getElementById('gameEndModal').classList.add('hidden');
+      state.score = 0;
+      state.stars = 0;
+      state.timeLeft = GAME_DURATION_SECONDS;
+      state.targetReachedShown = false;
+      state.gameRunning = true;
+      state.lastFrameTime = 0;
+      state.lastSpawnTime = 0;
+      centerCatcher();
+      updateGameHud();
+
+      state.countdownId = setInterval(() => {
+        if (!state.gameRunning) return;
+        state.timeLeft -= 1;
+        updateGameHud();
+        if (state.timeLeft <= 0) {
+          state.timeLeft = 0;
+          updateGameHud();
+          openGameEndModal(state.score >= TARGET_SCORE);
+        }
+      }, 1000);
+
+      state.rafId = requestAnimationFrame(gameFrame);
+    }
+
+    function restartMiniGame() {
+      playClick();
+      beginMiniGame();
+    }
+
+    function bindArenaControls() {
+      const arena = document.getElementById('gameArena');
+      if (!arena) return;
+      let dragging = false;
+
+      arena.addEventListener('pointerdown', (e) => {
+        if (!state.gameRunning) return;
+        dragging = true;
+        moveCatcherToClientX(e.clientX);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging || !state.gameRunning) return;
+        moveCatcherToClientX(e.clientX);
+      });
+
+      window.addEventListener('pointerup', () => {
+        dragging = false;
+      });
+
+      window.addEventListener('resize', centerCatcher);
+
+      window.addEventListener('keydown', (e) => {
+        if (!state.gameRunning) return;
+        if (e.key === 'ArrowLeft') nudgeBasket(-34);
+        if (e.key === 'ArrowRight') nudgeBasket(34);
+      });
+    }
+
+    /* =====================================================================
+       ٦. دیارییە نهێنییەکان و دیمەنە تایبەتەکانیان
+       ===================================================================== */
+    function refreshGiftScreenState() {
+      const shelf = document.getElementById('mysteryShelf');
+      const detail = document.getElementById('giftDetailScreen');
+      const badge = document.getElementById('detailGiftBadge');
+
+      [1, 2, 3].forEach((n) => {
+        const opened = state.openedGifts.has(n);
+        const seal = document.getElementById(`sealTag${n}`);
+        const clue = document.getElementById(`clueText${n}`);
+        const act = document.getElementById(`actionText${n}`);
+        const view = document.getElementById(`giftView${n}`);
+
+        if (seal) seal.textContent = opened ? 'کرایەوە ✓' : 'مۆرکراو 🔒';
+        if (clue) clue.textContent = opened ? 'دیاری کراوە ✨' : `نهێنی • ژمارە ${toKuDigits(n)}`;
+        if (act) act.textContent = opened ? 'دووبارە بیبینە ♥' : 'دابگرە بۆ کردنەوە ✨';
+        if (view) view.classList.toggle('hidden', n !== state.currentGift);
+      });
+
+      if (state.currentGift) {
+        shelf.classList.add('hidden');
+        detail.classList.remove('hidden');
+        const names = {
+          1: 'دیاری یەکەم • ١',
+          2: 'دیاری دووەم • ٢',
+          3: 'دیاری سێیەم • ٣'
+        };
+        badge.textContent = names[state.currentGift] || '';
+
+        if (state.currentGift === 1) {
+          renderTulipsGift();
+        } else if (state.currentGift === 2) {
+          renderQuestionGift();
+        } else if (state.currentGift === 3) {
+          playLetterTyping();
+        }
+      } else {
+        clearInterval(state.typingTimerId);
+        detail.classList.add('hidden');
+        shelf.classList.remove('hidden');
+      }
+    }
+
+    function openSpecificGift(giftNumber) {
+      const isNew = !state.openedGifts.has(giftNumber);
+      state.openedGifts.add(giftNumber);
+      state.currentGift = giftNumber;
+      if (isNew) playSuccess();
+      else playClick();
+      refreshGiftScreenState();
+    }
+
+    function returnToMysteryShelf() {
+      playClick();
+      state.currentGift = null;
+      refreshGiftScreenState();
+    }
+
+    /* --- دیاری یەکەم: گوڵەکانی تولیب --- */
+    function renderTulipsGift() {
+      const colR = document.getElementById('tulipsColRight');
+      const colL = document.getElementById('tulipsColLeft');
+      const quickStage = document.getElementById('bouquetQuickButtons');
+      if (!colR || !colL || !quickStage) return;
+
+      colR.innerHTML = '';
+      colL.innerHTML = '';
+      quickStage.innerHTML = '';
+
+      TULIP_FLOWERS.forEach((flower, index) => {
+        const isRead = state.readTulips.has(flower.id);
+
+        const quickBtn = document.createElement('button');
+        quickBtn.type = 'button';
+        quickBtn.className = 'bouquet-flower-btn';
+        quickBtn.textContent = flower.emoji;
+        quickBtn.title = flower.name;
+        quickBtn.onclick = () => selectTulipFlower(flower.id);
+        quickStage.appendChild(quickBtn);
+
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = `tulip-tile ${isRead ? 'active' : ''}`;
+        tile.onclick = () => selectTulipFlower(flower.id);
+        tile.innerHTML = `
+          <div class="tulip-tile-top">
+            <span class="tulip-tile-name">
+              <span style="font-size: 18px;">${flower.emoji}</span>
+              <span>${flower.name}</span>
+            </span>
+            <span class="tulip-status">${isRead ? 'خوێندراوە ♥' : 'بیکەرەوە'}</span>
+          </div>
+          <p class="tulip-quote-preview">
+            ${isRead ? flower.quote : 'کرتە بکە بۆ خوێندنەوەی وتەی گوڵەکە'}
+          </p>
+        `;
+
+        if (index < 3) colR.appendChild(tile);
+        else colL.appendChild(tile);
+      });
+
+      document.getElementById('tulipCounterBadge').textContent =
+        `خوێندراوە: ${toKuDigits(state.readTulips.size)} / ${toKuDigits(TULIP_FLOWERS.length)}`;
+    }
+
+    function selectTulipFlower(flowerId) {
+      const flower = TULIP_FLOWERS.find((f) => f.id === flowerId);
+      if (!flower) return;
+      playCatch(false);
+      state.readTulips.add(flowerId);
+      document.getElementById('activeTulipTitle').textContent = `${flower.emoji} ${flower.name}`;
+      document.getElementById('activeTulipQuote').textContent = flower.quote;
+      renderTulipsGift();
+    }
+
+    /* --- دیاری دووەم: یەک پرسیاری ڕۆمانسی --- */
+    function renderQuestionGift() {
+      const container = document.getElementById('singleQuestionContainer');
+      if (!container) return;
+
+      const optionsHtml = ROMANTIC_QUESTION.choices
+        .map((item, idx) => {
+          const picked = state.selectedChoiceIdx === idx;
+          return `
+            <button
+              type="button"
+              class="choice-option ${picked ? 'selected' : ''}"
+              onclick="chooseRomanticOption(${idx})"
+            >
+              <span>${item.label}</span>
+              <span style="font-size: 16px;">${picked ? '💖' : '🤍'}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      const replyHtml =
+        typeof state.selectedChoiceIdx === 'number'
+          ? `
+            <div class="loving-reply pop-in">
+              ${ROMANTIC_QUESTION.choices[state.selectedChoiceIdx].reply}
+            </div>
+          `
+          : '';
+
+      container.innerHTML = `
+        <p class="question-prompt">${ROMANTIC_QUESTION.prompt}</p>
+        <div class="choices-stack">${optionsHtml}</div>
+        ${replyHtml}
+      `;
+    }
+
+    function chooseRomanticOption(idx) {
+      playCatch(false);
+      state.selectedChoiceIdx = idx;
+      renderQuestionGift();
+    }
+
+    /* --- دیاری سێیەم: نامەکەی دڵ --- */
+    function playLetterTyping() {
+      const target = document.getElementById('letterTypingTarget');
+      if (!target) return;
+      clearInterval(state.typingTimerId);
+      target.textContent = '';
+
+      let i = 0;
+      state.typingTimerId = setInterval(() => {
+        target.textContent += LOVE_LETTER_TEXT.charAt(i);
+        i += 1;
+        if (i >= LOVE_LETTER_TEXT.length) {
+          clearInterval(state.typingTimerId);
+        }
+      }, 14);
+    }
+
+    /* =====================================================================
+       ٧. دەستپێکردن لە کاتی باربوونی پەڕە
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAmbientLayer();
+      syncPinBoxes();
+      bindArenaControls();
+    });
+  </script>
+</body>
+</html>
+```
